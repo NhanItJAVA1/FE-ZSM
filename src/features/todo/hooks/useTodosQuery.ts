@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { QUERY_KEYS } from "../constants/queryKeys.js";
-import { todoService } from "../services/api/todoService.js";
-import { useAppSelector } from "../stores/hook.js";
-import type { TodoQuery, TodoView } from "../features/todo/types.js";
+import { QUERY_KEYS } from "../../../constants/queryKeys.js";
+import { todoService } from "../../../services/api/todoService.js";
+import { useAppSelector } from "../../../stores/hook.js";
+import type { TodoQuery, TodoView } from "../types.js";
 
 export function useTodosQuery(query: TodoQuery | undefined, view: TodoView, enabled: boolean) {
     const sessionUserId = useAppSelector((state) => state.auth.user?.id);

@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { QUERY_KEYS } from "../constants/queryKeys.js";
-import { todoCategoryService } from "../services/api/todoCategoryService.js";
-import { todoService } from "../services/api/todoService.js";
-import { useAppSelector } from "../stores/hook.js";
+import { QUERY_KEYS } from "../../../constants/queryKeys.js";
+import { todoCategoryService } from "../../../services/api/todoCategoryService.js";
+import { todoService } from "../../../services/api/todoService.js";
+import { useAppSelector } from "../../../stores/hook.js";
 import type {
     SaveTodosPayload,
     TodoStatus,
-} from "../features/todo/types.js";
+} from "../types.js";
 
 export function useTodoMutations() {
     const queryClient = useQueryClient();
