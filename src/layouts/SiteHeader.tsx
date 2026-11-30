@@ -1,11 +1,9 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import NavIcon, { type NavIconName } from "../components/ui/NavIcon.js";
 import { RBAC_ADMIN_PAGE_ACCESS_PERMISSIONS } from "../constants/rbacPermissions.js";
 import { ROUTES } from "../constants/routes.js";
-import { authService } from "../services/api/authService.js";
-import { useAppDispatch, useAppSelector } from "../stores/hook.js";
-import { logout } from "../stores/slices/authSlice.js";
+import { useAppSelector } from "../stores/hook.js";
+import { useLogout } from "../hooks/useLogout.js";
 
 const NAV_ITEMS: Array<{
     to: string;
@@ -18,23 +16,11 @@ const NAV_ITEMS: Array<{
 ];
 
 export default function SiteHeader() {
-    const dispatch = useAppDispatch();
-    const queryClient = useQueryClient();
     const location = useLocation();
-    const navigate = useNavigate();
     const { user } = useAppSelector((state) => state.auth);
+    const handleLogout = useLogout();
     const isSystemOwner = user?.isSystemOwner ?? false;
     const permissionCodes = user?.permissions ?? [];
-
-    async function handleLogout() {
-        try {
-            await authService.logout();
-        } finally {
-            dispatch(logout());
-            queryClient.clear();
-            navigate(ROUTES.login);
-        }
-    }
 
     const canSeeAdmin = RBAC_ADMIN_PAGE_ACCESS_PERMISSIONS.some((permission) => permissionCodes.includes(permission));
     const visibleNavItems = NAV_ITEMS.filter((item) => {
@@ -45,7 +31,7 @@ export default function SiteHeader() {
     });
 
     return (
-        <header className={`site-header${location.pathname === ROUTES.admin ? " site-header--admin" : ""}`}>
+        <header className="site-header">
             <div className="site-header-left site-header-rail">
                 <nav
                     className="site-nav site-nav--icons"

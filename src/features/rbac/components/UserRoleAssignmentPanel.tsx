@@ -116,7 +116,7 @@ export default function UserRoleAssignmentPanel({ onToast }: { onToast: (message
 
     return (
         <div className="rbac-panel-grid">
-            {!user && <section className="rbac-card">
+            {!user && <section className="rbac-card rbac-admin-image-card rbac-user-list-card">
                 <div className="rbac-section-heading">
                     <div>
                         <h2>Users</h2>
@@ -148,7 +148,7 @@ export default function UserRoleAssignmentPanel({ onToast }: { onToast: (message
             </section>}
 
             {user && (
-                <section className="rbac-card rbac-user-editor-card">
+                <div className="rbac-user-editor-page">
                     <div className="rbac-user-editor-sticky">
                         <div className="rbac-user-editor-header">
                             <button
@@ -162,123 +162,125 @@ export default function UserRoleAssignmentPanel({ onToast }: { onToast: (message
                             <h2>Edit Access</h2>
                             <span className="rbac-user-editor-divider" aria-hidden="true" />
                             <p>{user.displayName || user.username} · {user.email}</p>
-                            {effectivePermissions.length > 0 && (
-                                <label className="rbac-effective-permissions-search">
-                                    <span className="sr-only">Search Permissions or granting Roles</span>
-                                    <input
-                                        type="search"
-                                        value={permissionSearch}
-                                        onChange={(event) => setPermissionSearch(event.target.value)}
-                                        placeholder="Search Permissions or granting Roles…"
-                                    />
-                                </label>
-                            )}
+                            <div className="rbac-user-editor-actions">
+                                {effectivePermissions.length > 0 && (
+                                    <label className="rbac-effective-permissions-search">
+                                        <span className="sr-only">Search Permissions or granting Roles</span>
+                                        <input
+                                            type="search"
+                                            value={permissionSearch}
+                                            onChange={(event) => setPermissionSearch(event.target.value)}
+                                            placeholder="Search Permissions or granting Roles…"
+                                        />
+                                    </label>
+                                )}
+                                <span className="rbac-user-summary">{selectedRoleIds.length} Roles selected</span>
+                                <button
+                                    type="button"
+                                    className="rbac-primary-button"
+                                    disabled={!dirty || saveMutation.isPending || rolesQuery.isLoading || rolesQuery.isError || userRolesQuery.isLoading || userRolesQuery.isError}
+                                    onClick={() => saveMutation.mutate()}
+                                >{saveMutation.isPending ? "Saving…" : "Save changes"}</button>
+                            </div>
                         </div>
                     </div>
-                    <div className="rbac-user-edit-grid">
-                        <section>
-                            {rolesQuery.isLoading && <RbacLoading language="en" />}
-                            {rolesQuery.isError && <RbacError error={rolesQuery.error} action="load Roles" language="en" />}
-                            {rolesQuery.data?.length === 0 && <RbacEmpty>No Roles are available to assign.</RbacEmpty>}
-                            {userRolesQuery.isLoading && <RbacLoading language="en" />}
-                            {userRolesQuery.isError && <RbacError error={userRolesQuery.error} action="load this User's Roles" language="en" />}
-                            {rolesQuery.data && rolesQuery.data.length > 0 && !userRolesQuery.isLoading && !userRolesQuery.isError && (
-                                <div className="rbac-user-table-wrap">
-                                    <table className="rbac-user-table rbac-user-roles-table">
-                                        <thead><tr>
-                                            <th scope="col">
-                                                <div className="rbac-role-table-heading">
-                                                    <span>Role</span>
-                                                    {dirty && <button
-                                                        type="button"
-                                                        className="rbac-role-reset-icon"
-                                aria-label="Reset Role selection"
-                                title="Reset Role selection"
-                                                        disabled={saveMutation.isPending}
-                                                        onClick={() => {
-                                                            setSelectedRoleIds(savedIds);
-                                                            setSaveError(null);
-                                                            setLastAdminError(false);
-                                                        }}
-                                                    >↶</button>}
-                                                </div>
-                                            </th>
-                                            <th scope="col">Description</th>
-                                        </tr></thead>
-                                        <tbody>
-                                            {rolesQuery.data.map((role) => (
-                                                <tr key={role.id}>
-                                                    <td>
-                                                        <label className="rbac-role-check">
-                                                            <input
-                                                                type="checkbox"
-                                                                checked={selectedRoleIds.includes(role.id)}
-                                                                onChange={(event) => setSelectedRoleIds((current) => event.target.checked
-                                                                    ? [...new Set([...current, role.id])]
-                                                                    : current.filter((id) => id !== role.id))}
-                                                            />
-                                                            <strong>{role.name}</strong>
-                                                        </label>
-                                                    </td>
-                                                    <td>{role.description || "—"}</td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            )}
-                        </section>
+                    <section className="rbac-card rbac-admin-image-card rbac-user-editor-card">
+                        <div className="rbac-user-edit-grid">
+                            <section>
+                                {rolesQuery.isLoading && <RbacLoading language="en" />}
+                                {rolesQuery.isError && <RbacError error={rolesQuery.error} action="load Roles" language="en" />}
+                                {rolesQuery.data?.length === 0 && <RbacEmpty>No Roles are available to assign.</RbacEmpty>}
+                                {userRolesQuery.isLoading && <RbacLoading language="en" />}
+                                {userRolesQuery.isError && <RbacError error={userRolesQuery.error} action="load this User's Roles" language="en" />}
+                                {rolesQuery.data && rolesQuery.data.length > 0 && !userRolesQuery.isLoading && !userRolesQuery.isError && (
+                                    <div className="rbac-user-table-wrap rbac-user-roles-table-wrap">
+                                        <table className="rbac-user-table rbac-user-roles-table">
+                                            <thead><tr>
+                                                <th scope="col">
+                                                    <div className="rbac-role-table-heading">
+                                                        <span>Role</span>
+                                                        {dirty && <button
+                                                            type="button"
+                                                            className="rbac-role-reset-icon"
+                                                            aria-label="Reset Role selection"
+                                                            title="Reset Role selection"
+                                                            disabled={saveMutation.isPending}
+                                                            onClick={() => {
+                                                                setSelectedRoleIds(savedIds);
+                                                                setSaveError(null);
+                                                                setLastAdminError(false);
+                                                            }}
+                                                        >↶</button>}
+                                                    </div>
+                                                </th>
+                                                <th scope="col">Description</th>
+                                            </tr></thead>
+                                            <tbody>
+                                                {rolesQuery.data.map((role) => (
+                                                    <tr key={role.id}>
+                                                        <td>
+                                                            <label className="rbac-role-check">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={selectedRoleIds.includes(role.id)}
+                                                                    onChange={(event) => setSelectedRoleIds((current) => event.target.checked
+                                                                        ? [...new Set([...current, role.id])]
+                                                                        : current.filter((id) => id !== role.id))}
+                                                                />
+                                                                <strong>{role.name}</strong>
+                                                            </label>
+                                                        </td>
+                                                        <td>{role.description || "—"}</td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                )}
+                            </section>
 
-                        <section>
-                            {userRolesQuery.isLoading && <RbacLoading language="en" />}
-                            {userRolesQuery.isError && <RbacError error={userRolesQuery.error} action="load this User's Roles" language="en" />}
-                            {!rolesQuery.isLoading && !rolesQuery.isError && !userRolesQuery.isLoading && selectedRoles.length === 0 && <RbacEmpty>This User will have no Roles or Permissions after saving.</RbacEmpty>}
-                            {rolePermissionQueries.map((query, index) => query.isLoading && <RbacLoading key={selectedRoles[index]?.id ?? index} language="en" />)}
-                            {rolePermissionQueries.map((query, index) => query.isError && <RbacError key={selectedRoles[index]?.id ?? index} error={query.error} action={`load Permissions for ${selectedRoles[index]?.name ?? "Role"}`} language="en" />)}
-                            {selectedRoles.length > 0 && !rolePermissionQueries.some((query) => query.isLoading || query.isError) && effectivePermissions.length === 0 && <RbacEmpty>The selected Roles have no Permissions.</RbacEmpty>}
-                            {effectivePermissions.length > 0 && (
-                                <>
-                                    {effectivePermissionGroups.length === 0 ? (
-                                        <RbacEmpty>No matching Permissions found.</RbacEmpty>
-                                    ) : (
-                                        <div className="rbac-user-table-wrap rbac-effective-permissions-scroll">
-                                            <table className="rbac-user-table rbac-effective-permissions-table">
-                                                <thead><tr><th scope="col">Permission</th><th scope="col">Granted by</th></tr></thead>
-                                                <tbody>
-                                                    {effectivePermissionGroups.map(([groupName, permissions]) => (
-                                                        <Fragment key={groupName}>
-                                                            <tr className="rbac-effective-permissions-group">
-                                                                <th scope="rowgroup" colSpan={2}>{groupName}</th>
-                                                            </tr>
-                                                            {permissions.map(({ permission, roles }) => (
-                                                                <tr key={permission.id}>
-                                                                    <td>{permission.description || permission.code}</td>
-                                                                    <td><div className="rbac-role-source-list">{roles.map((roleName) => <span key={roleName}>{roleName}</span>)}</div></td>
+                            <section>
+                                {userRolesQuery.isLoading && <RbacLoading language="en" />}
+                                {userRolesQuery.isError && <RbacError error={userRolesQuery.error} action="load this User's Roles" language="en" />}
+                                {!rolesQuery.isLoading && !rolesQuery.isError && !userRolesQuery.isLoading && selectedRoles.length === 0 && <RbacEmpty>This User will have no Roles or Permissions after saving.</RbacEmpty>}
+                                {rolePermissionQueries.map((query, index) => query.isLoading && <RbacLoading key={selectedRoles[index]?.id ?? index} language="en" />)}
+                                {rolePermissionQueries.map((query, index) => query.isError && <RbacError key={selectedRoles[index]?.id ?? index} error={query.error} action={`load Permissions for ${selectedRoles[index]?.name ?? "Role"}`} language="en" />)}
+                                {selectedRoles.length > 0 && !rolePermissionQueries.some((query) => query.isLoading || query.isError) && effectivePermissions.length === 0 && <RbacEmpty>The selected Roles have no Permissions.</RbacEmpty>}
+                                {effectivePermissions.length > 0 && (
+                                    <>
+                                        {effectivePermissionGroups.length === 0 ? (
+                                            <RbacEmpty>No matching Permissions found.</RbacEmpty>
+                                        ) : (
+                                            <div className="rbac-user-table-wrap rbac-effective-permissions-scroll">
+                                                <table className="rbac-user-table rbac-effective-permissions-table">
+                                                    <thead><tr><th scope="col">Permission</th><th scope="col">Granted by</th></tr></thead>
+                                                    <tbody>
+                                                        {effectivePermissionGroups.map(([groupName, permissions]) => (
+                                                            <Fragment key={groupName}>
+                                                                <tr className="rbac-effective-permissions-group">
+                                                                    <th scope="rowgroup" colSpan={2}>{groupName}</th>
                                                                 </tr>
-                                                            ))}
-                                                        </Fragment>
-                                                    ))}
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    )}
-                                </>
-                            )}
-                        </section>
-                    </div>
+                                                                {permissions.map(({ permission, roles }) => (
+                                                                    <tr key={permission.id}>
+                                                                        <td>{permission.description || permission.code}</td>
+                                                                        <td><div className="rbac-role-source-list">{roles.map((roleName) => <span key={roleName}>{roleName}</span>)}</div></td>
+                                                                    </tr>
+                                                                ))}
+                                                            </Fragment>
+                                                        ))}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        )}
+                                    </>
+                                )}
+                            </section>
+                        </div>
 
-                    {lastAdminError && <p className="rbac-inline-error" role="alert">Cannot remove RBAC management Permissions from the last administrator.</p>}
-                    {saveError && !lastAdminError && <p className="rbac-inline-error" role="alert">{saveError}</p>}
-                    <div className="rbac-footer-actions rbac-user-save-actions">
-                        <button
-                            type="button"
-                            className="rbac-primary-button"
-                            disabled={!dirty || saveMutation.isPending || rolesQuery.isLoading || rolesQuery.isError || userRolesQuery.isLoading || userRolesQuery.isError}
-                            onClick={() => saveMutation.mutate()}
-                        >{saveMutation.isPending ? "Saving…" : "Save changes"}</button>
-                        <span>{selectedRoleIds.length} Roles selected</span>
-                    </div>
-                </section>
+                        {lastAdminError && <p className="rbac-inline-error" role="alert">Cannot remove RBAC management Permissions from the last administrator.</p>}
+                        {saveError && !lastAdminError && <p className="rbac-inline-error" role="alert">{saveError}</p>}
+                    </section>
+                </div>
             )}
         </div>
     );

@@ -8,10 +8,6 @@
   gap: 18px;
 }
 
-.app-shell:has(.page-heading--admin) {
-  padding-top: 0;
-}
-
 .site-header {
   position: fixed;
   top: 0;
@@ -29,49 +25,6 @@
   min-height: 0;
   flex-wrap: nowrap;
   gap: 10px;
-}
-
-.site-header--admin {
-  top: 0;
-  left: 0;
-  height: 156px;
-  align-items: stretch;
-}
-
-.site-header--admin .site-header-left,
-.site-header--admin .site-header-rail {
-  width: 46px;
-  height: 100%;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.site-header--admin .site-header-rail {
-  border-radius: 0 0 18px 18px;
-}
-
-.site-header--admin .site-nav--icons {
-  height: 100%;
-  flex: 2 1 0;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.site-header--admin .site-nav-icon-btn {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  flex: 1 1 0;
-  border-right: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
-}
-
-.site-header--admin .site-nav-icon-btn--logout {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  flex: 1 1 0;
-  border-radius: 0;
 }
 
 .site-header-left {
@@ -378,17 +331,6 @@ body:has(.todo-list-page) .header-chip--user {
   transform: translate(-50%, 0);
 }
 
-.site-header--admin .site-nav-icon-btn[data-tooltip]::after {
-  top: 50%;
-  left: calc(100% + 8px);
-  transform: translate(-3px, -50%);
-}
-
-.site-header--admin .site-nav-icon-btn[data-tooltip]:hover::after,
-.site-header--admin .site-nav-icon-btn[data-tooltip]:focus-visible::after {
-  transform: translate(0, -50%);
-}
-
 .site-nav-icon-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -455,44 +397,6 @@ body:has(.todo-list-page) .header-chip--user {
   position: sticky;
   top: 0;
   z-index: 90;
-}
-
-.page-heading--admin {
-  width: calc(100% + 42px);
-  min-height: 156px;
-  margin-left: -18px;
-  border-radius: 10px;
-  justify-content: center;
-  text-align: center;
-  background:
-    var(--hero-gradient),
-    url("../assets/Pastel Shield Access Manager Banner.png") center/cover;
-}
-
-.page-heading--admin > div:first-child {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.page-heading--admin .hero-copy {
-  margin-right: auto;
-  margin-left: auto;
-}
-
-.admin-heading-greeting {
-  position: absolute;
-  top: 20px;
-  right: 28px;
-  flex: 0 0 auto;
-  padding: 7px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--text-on-dark);
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-  backdrop-filter: blur(8px);
 }
 
 .hero-banner h1,

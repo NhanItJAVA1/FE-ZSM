@@ -1490,34 +1490,14 @@
     padding: 64px 12px 12px;
   }
 
-  .app-shell:has(.page-heading--admin) {
-    padding-top: 0;
-  }
-
   .site-header {
     top: 0;
     left: 0;
     width: auto;
   }
 
-  .site-header--admin {
-    top: 0;
-    left: 0;
-  }
-
   .page-heading--sticky {
     top: 0;
-  }
-
-  .page-heading--admin {
-    width: calc(100% + 16px);
-    min-height: 156px;
-    margin-left: -6px;
-  }
-
-  .page-heading--admin .admin-heading-greeting {
-    top: 14px;
-    right: 14px;
   }
 
   .site-header-left {

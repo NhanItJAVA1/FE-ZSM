@@ -1,13 +1,11 @@
 import AppLayout from "../../layouts/AppLayout.js";
-import PageHeading from "../../layouts/PageHeading.js";
+import AdminSidebar, { type AdminSection } from "../../layouts/AdminSidebar.js";
 import { useCallback, useRef, useState } from "react";
 import RoleManagementPanel from "../../features/rbac/components/RoleManagementPanel.js";
 import UserRoleAssignmentPanel from "../../features/rbac/components/UserRoleAssignmentPanel.js";
 import { useAppSelector } from "../../stores/hook.js";
 import { RBAC_PERMISSIONS } from "../../constants/rbacPermissions.js";
 import { RbacToast, type RbacToastNotice, type RbacToastType } from "../../features/rbac/components/RbacStates.js";
-
-type AdminSection = "roles" | "users";
 
 export default function AdminPage() {
     const [section, setSection] = useState<AdminSection>("roles");
@@ -34,25 +32,18 @@ export default function AdminPage() {
     const dismissToast = useCallback(() => setToast(null), []);
 
     return (
-        <AppLayout>
-            <PageHeading
-                className="page-heading--sticky page-heading--admin"
-                eyebrow="Admin"
-                title="Access Management"
-                description="Manage Roles, Role permissions, and User access."
-                action={user && <span className="admin-heading-greeting">Hi, {user.displayName || user.username}</span>}
-            />
-
-            <section className="rbac-workspace">
-                {visibleSections.length === 0 && (
-                    <p role="status">Bạn chưa được cấp quyền quản lý RBAC.</p>
-                )}
-                {visibleSections.length > 0 && (
-                    <>
-                        <nav className="rbac-tabs" aria-label="Quản lý truy cập">
-                            {visibleSections.includes("roles") && <button type="button" className={activeSection === "roles" ? "active" : ""} onClick={() => setSection("roles")}>Roles</button>}
-                            {visibleSections.includes("users") && <button type="button" className={activeSection === "users" ? "active" : ""} onClick={() => setSection("users")}>Users</button>}
-                        </nav>
+        <AppLayout showHeader={false}>
+            <div className="admin-layout">
+                <AdminSidebar
+                    activeSection={activeSection}
+                    visibleSections={visibleSections}
+                    onSelectSection={setSection}
+                />
+                <main className="admin-main">
+                    <section className="rbac-workspace">
+                        {visibleSections.length === 0 && (
+                            <p role="status">You do not have permission to manage RBAC.</p>
+                        )}
                         {activeSection === "roles" && (
                             <RoleManagementPanel
                                 canReadRoles={canReadRoles}
@@ -65,10 +56,10 @@ export default function AdminPage() {
                             />
                         )}
                         {activeSection === "users" && <UserRoleAssignmentPanel onToast={showToast} />}
-                    </>
-                )}
-            </section>
-            <RbacToast notice={toast} onDismiss={dismissToast} />
+                    </section>
+                    <RbacToast notice={toast} onDismiss={dismissToast} />
+                </main>
+            </div>
         </AppLayout>
     );
 }

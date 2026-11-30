@@ -303,7 +303,7 @@ export default function RoleManagementPanel({
 
     return (
         <div className="rbac-panel-grid rbac-role-master-detail">
-            {!editorOpen && <section className="rbac-card">
+            {!editorOpen && <section className="rbac-card rbac-admin-image-card">
                 <div className="rbac-section-heading">
                     <div>
                         <h2>Roles</h2>
@@ -368,7 +368,7 @@ export default function RoleManagementPanel({
                 )}
             </section>}
 
-            {!editorOpen && <section className="rbac-card rbac-role-users-panel" aria-live="polite">
+            {!editorOpen && <section className="rbac-card rbac-admin-image-card rbac-role-users-panel" aria-live="polite">
                 <div className="rbac-section-heading">
                     <div>
                         <h2>{selectedRole ? `Users · ${selectedRole.name}` : "Users assigned to a Role"}</h2>
@@ -476,7 +476,7 @@ export default function RoleManagementPanel({
                 </section>
             </div>}
 
-            {editorOpen && <section className="rbac-card rbac-form-card rbac-editor-card">
+            {editorOpen && <section className="rbac-card rbac-admin-image-card rbac-form-card rbac-editor-card">
                 <button type="button" className="rbac-link-button rbac-back-button" onClick={closeEditor}>← Back to Roles</button>
                 <div className="rbac-section-heading">
                     <div>

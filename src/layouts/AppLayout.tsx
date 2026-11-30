@@ -2,12 +2,13 @@ import SiteHeader from "./SiteHeader.js";
 
 interface AppLayoutProps {
     children: React.ReactNode;
+    showHeader?: boolean;
 }
 
-export default function AppLayout({ children }: AppLayoutProps) {
+export default function AppLayout({ children, showHeader = true }: AppLayoutProps) {
     return (
         <div className="app-shell">
-            <SiteHeader />
+            {showHeader && <SiteHeader />}
             {children}
         </div>
     );

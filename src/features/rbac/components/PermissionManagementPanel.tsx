@@ -109,7 +109,7 @@ export default function PermissionManagementPanel({
     }
 
     return (
-        <section className={`rbac-card${roleId !== undefined ? " rbac-card-embedded" : ""}`}>
+        <section className={`rbac-card${roleId !== undefined ? " rbac-card-embedded rbac-admin-image-card" : ""}`}>
             <div className="rbac-section-heading">
                 <div>
                     <h2>Permissions · {role?.name ?? "Role"}</h2>
