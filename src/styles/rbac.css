@@ -360,9 +360,9 @@
 .rbac-user-subsection-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .rbac-user-subsection-heading h3 { margin: 0; }
 .rbac-user-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 7px; }
-.rbac-user-roles-table-wrap { height: max(240px, calc(100vh - 200px)); overflow: visible; }
+.rbac-user-roles-table-wrap { height: max(240px, calc(100vh - 120px)); overflow: visible; }
 .rbac-user-roles-table { height: 100%; }
-.rbac-effective-permissions-scroll { height: max(240px, calc(100vh - 200px)); overflow: auto; overscroll-behavior: contain; }
+.rbac-effective-permissions-scroll { height: max(240px, calc(100vh - 120px)); overflow: auto; overscroll-behavior: contain; }
 .rbac-effective-permissions-table thead th { position: sticky; top: 0; z-index: 1; }
 .rbac-effective-permissions-search { display: block; flex: 0 1 300px; min-width: 180px; margin: 0 0 0 auto; }
 .rbac-effective-permissions-search input { width: 100%; min-height: 38px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text-h); font: inherit; font-size: 12px; }
@@ -446,6 +446,8 @@
   .rbac-panel-grid > .rbac-user-list-card { min-height: 0; }
   .rbac-role-master-detail > .rbac-card { min-height: 0; }
   .rbac-user-editor-sticky { top: 100px; }
+  .rbac-user-roles-table-wrap,
+  .rbac-effective-permissions-scroll { height: max(240px, calc(100vh - 200px)); }
 }
 
 @media (max-width: 620px) {
