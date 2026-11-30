@@ -6,11 +6,10 @@ import { userStorage } from "../storage/user.js";
 import { store } from "../../stores/index.js";
 import { setAuth, setUnauthenticated } from "../../stores/slices/authSlice.js";
 import { ApiError } from "./apiError.js";
-
-const baseURL = import.meta.env.VITE_API_URL || "/api";
+import { API_BASE_URL } from "./apiConfig.js";
 
 const api = axios.create({
-    baseURL,
+    baseURL: API_BASE_URL,
     withCredentials: true,
     headers: {
         "Content-Type": "application/json",

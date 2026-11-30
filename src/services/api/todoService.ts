@@ -24,10 +24,6 @@ function cleanTodoBatchPayload(payload: SaveTodoRowPayload): SaveTodoRowPayload 
     };
 }
 
-async function requestSaveBatch(payloads: SaveTodosPayload): Promise<void> {
-    await api.put("/todos/batch", payloads.map(cleanTodoBatchPayload));
-}
-
 export const todoService = {
     async getMine(
         query?: TodoQuery,
@@ -110,6 +106,6 @@ export const todoService = {
     },
 
     async saveBatch(payloads: SaveTodosPayload): Promise<void> {
-        await requestSaveBatch(payloads);
+        await api.put("/todos/batch", payloads.map(cleanTodoBatchPayload));
     },
 };

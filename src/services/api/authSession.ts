@@ -3,6 +3,7 @@ import { normalizeUserRole } from "../../constants/roles.js";
 import type { User } from "../../features/auth/types.js";
 import { tokenStorage } from "../storage/token.js";
 import { userStorage } from "../storage/user.js";
+import { API_BASE_URL } from "./apiConfig.js";
 
 export type UserResponseRaw = Omit<User, "role" | "roles" | "permissions"> & {
     role?: User["role"];
@@ -14,8 +15,6 @@ export type TokenResponseRaw = {
     accessToken: string;
     user?: UserResponseRaw;
 };
-
-const baseURL = import.meta.env.VITE_API_URL || "/api";
 
 export function normalizeAuthUser(user: UserResponseRaw): User {
     return {
@@ -49,7 +48,7 @@ export function isUnrecoverableRefreshError(error: unknown): boolean {
 
 export async function refreshAccessToken(): Promise<string> {
     const { data } = await axios.post<TokenResponseRaw>(
-        `${baseURL}/auth/refresh-token`,
+        `${API_BASE_URL}/auth/refresh-token`,
         {},
         { withCredentials: true }
     );
@@ -66,7 +65,7 @@ export async function refreshAccessToken(): Promise<string> {
 
 export async function fetchAuthUser(userId: number, accessToken: string): Promise<User> {
     const { data } = await axios.get<UserResponseRaw>(
-        `${baseURL}/Users/${userId}`,
+        `${API_BASE_URL}/Users/${userId}`,
         {
             headers: {
                 Authorization: `Bearer ${accessToken}`,

@@ -164,16 +164,6 @@ dl {
   backdrop-filter: blur(10px);
 }
 
-.site-header-animation {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.site-header-animation--before-logout {
-  margin: 0 2px;
-}
-
 .site-user-fire {
   width: 28px;
   height: 40px;
@@ -373,17 +363,6 @@ body:has(.todo-list-page) .header-chip--user {
   border-right: 0;
   border-radius: 0 0 36px 0;
   color: color-mix(in srgb, var(--accent) 76%, var(--muted));
-}
-
-.site-nav-icon-btn--ghost {
-  background: transparent;
-  border: none;
-}
-
-.site-user--compact {
-  gap: 8px;
-  margin-left: 0;
-  flex-shrink: 0;
 }
 
 .site-nav-icon {

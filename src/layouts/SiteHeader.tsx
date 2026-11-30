@@ -11,7 +11,6 @@ const NAV_ITEMS: Array<{
     to: string;
     label: string;
     icon: NavIconName;
-    end?: boolean;
 }> = [
     { to: ROUTES.todoList, label: "Todo list", icon: "todoList" },
     { to: ROUTES.admin, label: "Access Management", icon: "admin" },
@@ -56,13 +55,11 @@ export default function SiteHeader() {
                         <NavLink
                             key={item.to}
                             to={item.to}
-                            end={item.end ?? false}
                             className="site-nav-icon-btn"
                             aria-label={item.label}
                             data-tooltip={item.label}
                         >
                             <NavIcon name={item.icon} className="site-nav-icon" />
-                            <span className="sr-only">{item.label}</span>
                         </NavLink>
                     ))}
                 </nav>
@@ -76,7 +73,6 @@ export default function SiteHeader() {
                         onClick={handleLogout}
                     >
                         <NavIcon name="logout" className="site-nav-icon" />
-                        <span className="sr-only">Log out</span>
                     </button>
                 )}
             </div>
