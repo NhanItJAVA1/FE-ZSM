@@ -70,7 +70,7 @@ export default function RoleManagementPanel({
             ? ["rbac", "roles", "none", "users", assignedUsersPage, ASSIGNED_USERS_PAGE_SIZE]
             : QUERY_KEYS.roleUsers(selectedRoleId, assignedUsersPage, ASSIGNED_USERS_PAGE_SIZE),
         queryFn: ({ signal }) => rbacService.getRoleUsers(selectedRoleId!, assignedUsersPage, ASSIGNED_USERS_PAGE_SIZE, signal),
-        enabled: canReadRoles && selectedRoleId !== null,
+        enabled: canReadRoles && !editorOpen && selectedRoleId !== null,
         retry: false,
     });
     const assignedUsersTotalPages = assignedUsersQuery.data
@@ -132,6 +132,8 @@ export default function RoleManagementPanel({
                 refreshRoles(),
                 queryClient.invalidateQueries({ queryKey: QUERY_KEYS.rolePermissions(role.id) }),
             ]);
+            setSelectedRoleId(role.id);
+            setAssignedUsersPage(1);
 
             if (permissionError) {
                 onToast(permissionError, "error");
@@ -144,6 +146,7 @@ export default function RoleManagementPanel({
             setEditingRole(null);
             setCreatingRole(false);
             setEditorOpen(false);
+            setSelectedUserIds(new Set());
             onToast(action === "created"
                 ? permissionCount > 0 ? "Role and Permissions created successfully." : "Role created successfully."
                 : "Role updated successfully.");
@@ -162,6 +165,11 @@ export default function RoleManagementPanel({
                 setSelectedRoleId(null);
                 setAssignedUsersPage(1);
                 setSelectedUserIds(new Set());
+                if (editingRole?.id === roleId) {
+                    setEditorOpen(false);
+                    setCreatingRole(false);
+                    setEditingRole(null);
+                }
             }
             void refreshRoles();
         },
@@ -221,6 +229,8 @@ export default function RoleManagementPanel({
         setEditingRole(null);
         setCreatingRole(true);
         setEditorOpen(true);
+        setSelectedRoleId(null);
+        setSelectedUserIds(new Set());
         setName("");
         setDescription("");
         setSelectedPermissionIds([]);
@@ -231,6 +241,9 @@ export default function RoleManagementPanel({
         setEditingRole(role);
         setCreatingRole(false);
         setEditorOpen(true);
+        setSelectedRoleId(role.id);
+        setAssignedUsersPage(1);
+        setSelectedUserIds(new Set());
         setName(role.name);
         setDescription(role.description);
         setFormError(null);
@@ -258,6 +271,9 @@ export default function RoleManagementPanel({
 
     function selectRoleForUsers(role: RoleDto) {
         if (selectedRoleId !== role.id) setSelectedUserIds(new Set());
+        setEditorOpen(false);
+        setCreatingRole(false);
+        setEditingRole(null);
         setSelectedRoleId(role.id);
         setAssignedUsersPage(1);
     }
@@ -303,7 +319,7 @@ export default function RoleManagementPanel({
 
     return (
         <div className="rbac-panel-grid rbac-role-master-detail">
-            {!editorOpen && <section className="rbac-card rbac-admin-image-card">
+            <section className="rbac-card rbac-admin-image-card">
                 <div className="rbac-section-heading">
                     <div>
                         <h2>Roles</h2>
@@ -366,7 +382,7 @@ export default function RoleManagementPanel({
                         })}
                     </div>
                 )}
-            </section>}
+            </section>
 
             {!editorOpen && <section className="rbac-card rbac-admin-image-card rbac-role-users-panel" aria-live="polite">
                 <div className="rbac-section-heading">
@@ -380,6 +396,14 @@ export default function RoleManagementPanel({
                                     : assignedUsersQuery.isError ? "Could not load the list" : ""}
                         </p>}
                     </div>
+                    {selectedRole && <div className="rbac-row-actions rbac-role-detail-tabs">
+                        <button type="button" className="rbac-link-button" aria-current="page">Users</button>
+                        {(canManagePermissions || (canUpdateRole && !isProtectedRole(selectedRole))) && <button
+                            type="button"
+                            className="rbac-link-button"
+                            onClick={() => beginEdit(selectedRole)}
+                        >Permissions</button>}
+                    </div>}
                 </div>
 
                 {!canReadRoles && <RbacEmpty>You need the roles.read permission to view assigned Users.</RbacEmpty>}
@@ -477,12 +501,16 @@ export default function RoleManagementPanel({
             </div>}
 
             {editorOpen && <section className="rbac-card rbac-admin-image-card rbac-form-card rbac-editor-card">
-                <button type="button" className="rbac-link-button rbac-back-button" onClick={closeEditor}>← Back to Roles</button>
                 <div className="rbac-section-heading">
                     <div>
                         <h2>{creatingRole ? "Create Role" : `Edit ${editingRole?.name ?? "Role"}`}</h2>
                         <p>{creatingRole ? "Assign Permissions while creating the Role." : "Update the Role details and Permissions."}</p>
                     </div>
+                    {editingRole && <div className="rbac-row-actions rbac-role-detail-tabs">
+                        <button type="button" className="rbac-link-button" onClick={closeEditor}>Users</button>
+                        <button type="button" className="rbac-link-button" aria-current="page">Permissions</button>
+                    </div>}
+                    {creatingRole && <button type="button" className="rbac-link-button" onClick={closeEditor}>Cancel</button>}
                 </div>
 
                 {(creatingRole || (editingRole && canUpdateRole && !isProtectedRole(editingRole))) && <form className="rbac-form" onSubmit={submit}>
@@ -547,7 +575,6 @@ export default function RoleManagementPanel({
                     )}
                     {formError && <p className="rbac-inline-error" role="alert">{formError}</p>}
                     {(creatingRole || !canManagePermissions) && <div className="rbac-row-actions">
-                        {creatingRole && <button type="button" className="ghost-btn" onClick={closeEditor}>Cancel</button>}
                         <button type="submit" className="rbac-primary-button" disabled={saveMutation.isPending || !name.trim()}>
                             {saveMutation.isPending ? "Saving…" : creatingRole ? "Create Role" : "Save"}
                         </button>
