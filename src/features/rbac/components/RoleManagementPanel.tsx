@@ -444,7 +444,7 @@ export default function RoleManagementPanel({
             {!editorOpen && <section className="rbac-card rbac-admin-image-card rbac-role-users-panel" aria-live="polite">
                 <div className="rbac-section-heading">
                     <div>
-                        <h2>{selectedRole ? `Users · ${selectedRole.name}` : "Users assigned to a Role"}</h2>
+                        <h2>{selectedRole ? `Users · ${selectedRole.name}` : "Role actions"}</h2>
                         {selectedRole && <p>
                             {assignedUsersQuery.isLoading
                                 ? "Loading Users…"
@@ -464,7 +464,11 @@ export default function RoleManagementPanel({
                 </div>
 
                 {!canReadRoles && <RbacEmpty>You need the roles.read permission to view assigned Users.</RbacEmpty>}
-                {canReadRoles && !selectedRole && <RbacEmpty>Select a Role to view its Users.</RbacEmpty>}
+                {canReadRoles && !selectedRole && <div className="rbac-role-empty-instructions">
+                    <p>Click the eye to view assigned Users.</p>
+                    <p>Click a Role name to edit its details and Permissions.</p>
+                    <p>Click + to create a Role.</p>
+                </div>}
                 {canReadRoles && selectedRole && canManageUserRoles && <div className="rbac-role-users-selection">
                     <label className="rbac-role-users-select-all">
                         <input

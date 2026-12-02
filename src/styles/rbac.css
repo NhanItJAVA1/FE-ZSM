@@ -168,6 +168,8 @@
 .rbac-icon-button:hover, .rbac-icon-button.active { border-color: color-mix(in srgb, var(--accent) 58%, var(--border)); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--accent); }
 .rbac-icon-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rbac-role-users-panel { display: flex; min-width: 0; flex-direction: column; }
+.rbac-role-empty-instructions { display: flex; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; }
+.rbac-role-empty-instructions p { margin: 0; }
 .rbac-role-users-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 12px; padding: 0 0 12px; border-bottom: 1px solid var(--border); }
 .rbac-role-users-select-all { display: inline-flex; align-items: center; gap: 7px; color: var(--text-h); font-size: 12px; font-weight: 700; cursor: pointer; }
 .rbac-role-users-select-all input, .rbac-role-assigned-user input { accent-color: var(--accent); }
