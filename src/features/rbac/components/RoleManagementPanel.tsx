@@ -60,6 +60,7 @@ export default function RoleManagementPanel({
     const [description, setDescription] = useState("");
     const [selectedPermissionIds, setSelectedPermissionIds] = useState<number[]>([]);
     const [selectedRoleId, setSelectedRoleId] = useState<number | null>(null);
+    const [leftPaneWidthPercent, setLeftPaneWidthPercent] = useState(40);
     const [assignedUsersPage, setAssignedUsersPage] = useState(1);
     const [selectedUserIds, setSelectedUserIds] = useState<Set<number>>(() => new Set());
     const [bulkRemoveConfirmation, setBulkRemoveConfirmation] = useState<BulkRemoveConfirmation | null>(null);
@@ -317,8 +318,32 @@ export default function RoleManagementPanel({
         bulkRemoveUsersMutation.mutate(bulkRemoveConfirmation);
     }
 
+    function clampPaneWidth(percent: number, containerWidth: number) {
+        const minPercent = (220 / containerWidth) * 100;
+        const maxPercent = ((containerWidth - 14 - 280) / containerWidth) * 100;
+        return Math.min(maxPercent, Math.max(minPercent, percent));
+    }
+
+    function resizeLeftPane(clientX: number, container: HTMLElement) {
+        const bounds = container.getBoundingClientRect();
+        const leftPaneWidth = clientX - bounds.left - 7;
+        setLeftPaneWidthPercent(clampPaneWidth((leftPaneWidth / bounds.width) * 100, bounds.width));
+    }
+
+    function handleSplitterKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        const container = event.currentTarget.parentElement;
+        if (!container) return;
+        event.preventDefault();
+        const direction = event.key === "ArrowLeft" ? -1 : 1;
+        setLeftPaneWidthPercent((current) => clampPaneWidth(current + direction * 2, container.getBoundingClientRect().width));
+    }
+
     return (
-        <div className="rbac-panel-grid rbac-role-master-detail">
+        <div
+            className="rbac-panel-grid rbac-role-master-detail"
+            style={{ "--role-pane-left": `${leftPaneWidthPercent}%` } as React.CSSProperties}
+        >
             <section className="rbac-card rbac-admin-image-card">
                 <div className="rbac-section-heading">
                     <div>
@@ -383,6 +408,38 @@ export default function RoleManagementPanel({
                     </div>
                 )}
             </section>
+
+            <div
+                className="rbac-role-splitter"
+                role="separator"
+                aria-label="Resize Role list and details panels"
+                aria-orientation="vertical"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(leftPaneWidthPercent)}
+                tabIndex={0}
+                onPointerDown={(event) => {
+                    event.currentTarget.setPointerCapture(event.pointerId);
+                    const container = event.currentTarget.parentElement;
+                    if (container) resizeLeftPane(event.clientX, container);
+                }}
+                onPointerMove={(event) => {
+                    if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+                    const container = event.currentTarget.parentElement;
+                    if (container) resizeLeftPane(event.clientX, container);
+                }}
+                onPointerUp={(event) => {
+                    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                        event.currentTarget.releasePointerCapture(event.pointerId);
+                    }
+                }}
+                onPointerCancel={(event) => {
+                    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+                        event.currentTarget.releasePointerCapture(event.pointerId);
+                    }
+                }}
+                onKeyDown={handleSplitterKeyDown}
+            />
 
             {!editorOpen && <section className="rbac-card rbac-admin-image-card rbac-role-users-panel" aria-live="polite">
                 <div className="rbac-section-heading">
