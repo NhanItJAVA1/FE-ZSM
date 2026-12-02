@@ -161,12 +161,34 @@
 .rbac-role-detail-tabs { align-self: flex-end; gap: 12px; }
 .rbac-role-detail-tabs .rbac-link-button { min-height: 34px; padding: 0 4px; border-bottom: 2px solid transparent; color: var(--muted); }
 .rbac-role-detail-tabs .rbac-link-button[aria-current="page"] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 700; }
+.rbac-role-users-panel > .rbac-section-heading,
+.rbac-editor-card > .rbac-section-heading { padding-right: 30px; }
 .rbac-role-row--selected { border-color: color-mix(in srgb, var(--accent) 48%, var(--border)); background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 .rbac-role-row-actions { width: auto; justify-content: flex-end; flex-flow: row nowrap; }
 .rbac-icon-button { width: 34px; min-width: 34px; height: 34px; display: flex; flex: 0 0 34px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--border); background: var(--surface); color: var(--muted); line-height: 0; cursor: pointer; }
 .rbac-icon-button svg { display: block; flex: 0 0 auto; }
 .rbac-icon-button:hover, .rbac-icon-button.active { border-color: color-mix(in srgb, var(--accent) 58%, var(--border)); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--accent); }
 .rbac-icon-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rbac-role-users-panel,
+.rbac-editor-card { position: relative; }
+.rbac-role-panel-close {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  min-width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #991b1b;
+}
+.rbac-role-panel-close:hover,
+.rbac-role-panel-close:focus-visible { border: 0; background: transparent; color: #7f1d1d; }
+.rbac-role-panel-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.rbac-role-detail-tabs .rbac-role-panel-close { min-height: 26px; padding-inline: 0; }
 .rbac-role-users-panel { display: flex; min-width: 0; flex-direction: column; }
 .rbac-role-empty-instructions { display: flex; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; }
 .rbac-role-empty-instructions p { margin: 0; }

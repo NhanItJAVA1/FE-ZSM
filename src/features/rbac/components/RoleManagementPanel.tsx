@@ -1,4 +1,4 @@
-import { Eye } from "lucide-react";
+import { Eye, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "../../../constants/queryKeys.js";
@@ -257,6 +257,16 @@ export default function RoleManagementPanel({
         setFormError(null);
     }
 
+    function closeRolePanel() {
+        closeEditor();
+        setSelectedRoleId(null);
+        setAssignedUsersPage(1);
+        setSelectedUserIds(new Set());
+        setSelectedPermissionIds([]);
+        setName("");
+        setDescription("");
+    }
+
     function submit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
         if (editingRole && canManagePermissions) return;
@@ -460,6 +470,13 @@ export default function RoleManagementPanel({
                             className="rbac-link-button"
                             onClick={() => beginEdit(selectedRole)}
                         >Permissions</button>}
+                        <button
+                            type="button"
+                            className="rbac-icon-button rbac-role-panel-close"
+                            aria-label="Close Role panel"
+                            title="Close"
+                            onClick={closeRolePanel}
+                        ><X size={17} aria-hidden="true" /></button>
                     </div>}
                 </div>
 
@@ -570,8 +587,21 @@ export default function RoleManagementPanel({
                     {editingRole && <div className="rbac-row-actions rbac-role-detail-tabs">
                         <button type="button" className="rbac-link-button" onClick={closeEditor}>Users</button>
                         <button type="button" className="rbac-link-button" aria-current="page">Permissions</button>
+                        <button
+                            type="button"
+                            className="rbac-icon-button rbac-role-panel-close"
+                            aria-label="Close Role panel"
+                            title="Close"
+                            onClick={closeRolePanel}
+                        ><X size={17} aria-hidden="true" /></button>
                     </div>}
-                    {creatingRole && <button type="button" className="rbac-link-button" onClick={closeEditor}>Cancel</button>}
+                    {creatingRole && <button
+                        type="button"
+                        className="rbac-icon-button rbac-role-panel-close"
+                        aria-label="Close Role panel"
+                        title="Close"
+                        onClick={closeRolePanel}
+                    ><X size={17} aria-hidden="true" /></button>}
                 </div>
 
                 {(creatingRole || (editingRole && canUpdateRole && !isProtectedRole(editingRole))) && <form className="rbac-form" onSubmit={submit}>
